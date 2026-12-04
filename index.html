@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberSkill Academy Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped mobile learning app, calm and confident
+   IDEA: the Flutter app's screens, running in a phone-width column
+   PICTURE: the working app itself: hero header, level cards, quiz
+   COLOUR and TYPE: deep cyber blue ground for the header, white/near-black surfaces, green/red feedback; Inter
+   LAYOUT: one centred 480px app column; on wide screens a note sits beside it */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f5,#0b1116);--surf:light-dark(#ffffff,#131b22);--surf2:light-dark(#f3f6f9,#1a242d);
+--ink:light-dark(#10202b,#e5edf2);--mute:light-dark(#5a6b77,#93a4b0);--line:light-dark(#d6dee5,#2a3843);
+--pri:light-dark(#0b6e99,#5cc3ee);--onpri:light-dark(#ffffff,#00283a);--prictr:light-dark(#d4ecf8,#0e3a50);--onprictr:light-dark(#05374d,#cdeefc);
+--hero:#0b6e99;--hero2:#063e57;--ok:light-dark(#2e7d32,#66bb6a);--bad:light-dark(#c62828,#ef7a7a);--tert:light-dark(#f3e6ff,#3a2a4c);--ontert:light-dark(#3d1d5c,#ead8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:24px 16px 48px}
+.phone{width:100%;max-width:480px;background:var(--surf);border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18);border:1px solid var(--line);min-height:760px;display:flex;flex-direction:column}
+.side{max-width:300px;font-size:14px;color:var(--mute);padding-top:12px}
+.side h2{font-size:18px;color:var(--ink);margin:0 0 8px;line-height:1.2}
+.side li{margin-bottom:6px}
+@media(max-width:860px){.side{display:none}.wrap{padding:0}.phone{border-radius:0;border:0;box-shadow:none;min-height:100vh;max-width:none}}
+.note{font-size:13px;color:var(--mute);text-align:center;padding:10px 16px;background:var(--surf2);border-bottom:1px solid var(--line)}
+</style>
+<div class="wrap">
+<main class="phone" id="app" aria-live="polite">
+<div class="note">Web preview of the Flutter app. Not the Play Store build.</div>
+<div id="view"></div>
+</main>
+<aside class="side">
+<h2>About this preview</h2>
+<p>Same screens, questions and quiz rules as the Flutter Phase 1 code: shuffled questions and answers, locked answers with explanations, results with review, best scores and a theme switch.</p>
+<ul><li>Best scores are kept only in this browser.</li><li>The real Android app is built from the Flutter project on your PC.</li></ul>
+</aside>
+</div>
+
+<style>
+.hero{background:linear-gradient(135deg,var(--hero),var(--hero2));color:#fff;padding:22px 20px 22px;position:relative;overflow:hidden}
+.hero svg.bg{position:absolute;right:-24px;top:-6px;width:190px;height:190px;opacity:.13}
+.hero .top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.hero h1{font-size:30px;line-height:1.08;margin:42px 0 6px;font-weight:800;letter-spacing:-.01em;position:relative}
+.hero p{margin:0;opacity:.85;position:relative}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.menu{position:absolute;right:0;top:50px;background:var(--surf);color:var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;z-index:5;min-width:170px;border:1px solid var(--line)}
+.menu button{display:block;width:100%;text-align:left;padding:12px 16px;border:0;background:none;cursor:pointer;min-height:44px}
+.menu button[aria-checked=true]{font-weight:700;color:var(--pri)}
+.menu button:hover{background:var(--surf2)}
+.pad{padding:18px 16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--prictr);color:var(--onprictr);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.stat span{font-size:13px}
+h2.sec{font-size:20px;margin:22px 4px 10px;line-height:1.2}
+.card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surf2);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-1px)}
+.badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.card h3{margin:0;font-size:17px}
+.card p{margin:3px 0 8px;font-size:13px;color:var(--mute);line-height:1.4}
+.pill{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:2px 10px;margin-right:6px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.tile{background:var(--surf2);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;cursor:pointer;min-height:112px;display:flex;flex-direction:column;gap:6px}
+.tile svg{color:var(--pri)}
+.tile b{font-size:15px;line-height:1.25;margin-top:auto}
+.tile span{font-size:13px;color:var(--mute)}
+.soon{background:var(--tert);color:var(--ontert);border-radius:16px;padding:14px 16px;margin-top:20px;font-size:14px}
+.soon b{display:block;font-size:15px}
+</style>
+<style>
+.bar{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 4px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:18px;margin:0;flex:1;line-height:1.2}
+.bar .iconbtn{background:none;color:var(--ink)}
+.prog{height:6px;background:var(--surf2)}.prog i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);font-weight:600}
+.meta .sc{color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.q{font-size:21px;font-weight:650;line-height:1.35;margin:0 0 18px;text-wrap:pretty}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surf2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer;min-height:56px;transition:background .2s,border-color .2s}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt:disabled{cursor:default}
+.opt .l{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--prictr);color:var(--onprictr);flex:none}
+.opt .t{flex:1}
+.opt.ok{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}.opt.bad .l{background:var(--bad);color:#fff}
+.opt.dim .t{opacity:.55}
+.exp{background:var(--surf2);border-left:5px solid var(--ok);border-radius:16px;padding:16px;animation:in .25s ease-out}
+.exp.no{border-left-color:var(--bad)}
+.exp h4{margin:0 0 6px;font-size:17px;color:var(--ok)}.exp.no h4{color:var(--bad)}
+.exp p{margin:6px 0 0;font-size:15px;line-height:1.55}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.foot{margin-top:auto;padding:12px 16px 18px;border-top:1px solid var(--line);background:var(--surf)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;border:0;background:var(--pri);color:var(--onpri);font-weight:650;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.out{background:none;color:var(--pri);border:1px solid var(--line)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:20px}
+.dlg div{background:var(--surf);border-radius:24px;padding:22px;max-width:340px;width:100%}
+.dlg h3{margin:0 0 8px}.dlg p{margin:0 0 18px;color:var(--mute)}
+.dlg .row{display:flex;gap:10px}
+</style>
+<style>
+.ring{position:relative;width:170px;height:170px;margin:10px auto 0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:42px;font-weight:800;line-height:1;display:block}
+.ring small{color:var(--mute);font-size:14px}
+.verdict{text-align:center;margin:16px 0 4px;font-size:24px;line-height:1.2}
+.vmsg{text-align:center;margin:0;color:var(--mute)}
+.best{display:table;margin:12px auto 0;background:var(--tert);color:var(--ontert);border-radius:8px;padding:5px 12px;font-size:14px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
+details{background:var(--surf2);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{display:flex;gap:10px;padding:14px;cursor:pointer;list-style:none;align-items:flex-start;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .mk{flex:none;font-weight:800}
+details .body{padding:0 14px 14px 40px;font-size:14px;line-height:1.55}
+details .body p{margin:6px 0}
+.okc{color:var(--ok)}.badc{color:var(--bad)}
+</style>
+
+<script>
+{
+const DATA = {"schemaVersion": 1, "packs": [{"id": "core_free", "title": "Core Foundations", "description": "Free introductory question bank covering all seven categories.", "isPremium": false, "productId": null}], "categories": [{"id": "network_security", "name": "Network Security", "icon": "network"}, {"id": "phishing", "name": "Phishing & Social Engineering", "icon": "phishing"}, {"id": "malware", "name": "Malware", "icon": "malware"}, {"id": "cryptography", "name": "Cryptography", "icon": "crypto"}, {"id": "web_security", "name": "Web Security", "icon": "web"}, {"id": "ethical_hacking", "name": "Ethical Hacking Fundamentals", "icon": "hacking"}, {"id": "security_testing", "name": "Software Security Testing", "icon": "testing"}], "questions": [{"id": "beg-001", "packId": "core_free", "level": "beginner", "category": "phishing", "question": "You receive an email that appears to come from your IT department. Which detail is the strongest sign that it is a phishing attempt?", "options": ["The email includes your organisation's logo", "It urges you to act within one hour, and the link points to a domain your organisation does not own", "It was sent during normal working hours", "It addresses you by your first name"], "answerIndex": 1, "explanation": "Logos, names and timing are trivial for attackers to copy, so they prove nothing. Artificial urgency combined with a link to an unrelated or look-alike domain is a classic phishing pattern. Hover over (or long-press) links to inspect the real destination, and verify unexpected requests through a channel you already trust, such as the official IT portal or phone number.", "tags": ["email", "urgency", "links"]}, {"id": "beg-002", "packId": "core_free", "level": "beginner", "category": "network_security", "question": "What is the primary function of a network firewall?", "options": ["To remove viruses from infected files", "To encrypt all data stored on a hard drive", "To permit or block network traffic according to a defined set of rules", "To speed up internet connections by caching websites"], "answerIndex": 2, "explanation": "A firewall enforces a policy on network traffic, allowing or denying connections based on rules such as source, destination, port, protocol and (for stateful or next-generation firewalls) connection state or application. It is not antivirus software and does not encrypt stored data. A firewall is one layer of defence, not a complete security solution.", "tags": ["firewall", "fundamentals"]}, {"id": "beg-003", "packId": "core_free", "level": "beginner", "category": "malware", "question": "What is the key characteristic that distinguishes a worm from a traditional computer virus?", "options": ["A worm can spread across networks by itself, without attaching to a host file or needing a user to run it", "A worm only affects mobile phones", "A worm cannot cause any damage, it only displays messages", "A worm can only spread through USB drives"], "answerIndex": 0, "explanation": "A classic virus attaches itself to a host program or document and typically spreads when that host is executed or shared. A worm is self-propagating: it exploits vulnerabilities or weak credentials to copy itself to other systems over a network with no user action. This is why worms such as WannaCry spread so quickly, and why prompt patching matters.", "tags": ["worm", "virus", "propagation"]}, {"id": "beg-004", "packId": "core_free", "level": "beginner", "category": "cryptography", "question": "A website shows a padlock icon and uses HTTPS. What does this actually guarantee?", "options": ["The website is legitimate and safe to trust with your data", "The website cannot contain malware", "The website is owned by a government-approved company", "Traffic between your browser and the server is encrypted, and the server presented a valid certificate for that domain name"], "answerIndex": 3, "explanation": "HTTPS (TLS) protects data in transit and confirms that the server holds a valid certificate for the domain shown in the address bar. It says nothing about whether the site's owner is honest. Many phishing sites use free, valid certificates, so a padlock on 'paypa1-secure-login.com' only proves you have an encrypted connection to the attacker. Always check the domain name itself.", "tags": ["https", "tls", "certificates"]}, {"id": "beg-005", "packId": "core_free", "level": "beginner", "category": "web_security", "question": "Which approach gives the best protection for your online accounts?", "options": ["Use one very complex password for every account so it is easy to remember", "Change all passwords every week, even if there is no sign of compromise", "Use a password manager to create a unique, long password for each account, and enable multi-factor authentication", "Write passwords on a sticky note attached to your monitor"], "answerIndex": 2, "explanation": "Password reuse is dangerous: when one site is breached, attackers try the same credentials elsewhere (credential stuffing). Unique, long passwords from a password manager stop this, and multi-factor authentication adds a second barrier. Current guidance, such as NIST SP 800-63B, advises against forced periodic changes without evidence of compromise because they push people towards weak, predictable passwords.", "tags": ["passwords", "mfa", "credential-stuffing"]}, {"id": "beg-006", "packId": "core_free", "level": "beginner", "category": "ethical_hacking", "question": "What is the most important requirement that makes a penetration test legal and ethical?", "options": ["Explicit written authorisation from the system owner that defines the scope and rules of engagement", "Using only free, open-source tools", "Promising not to publish the results online", "Testing only outside business hours"], "answerIndex": 0, "explanation": "Without explicit permission from someone with the authority to grant it, testing another party's systems is generally unlawful, regardless of good intentions or the tools used. Professional engagements use a signed agreement that states what is in scope, which techniques are allowed, the testing window, and emergency contacts. Staying strictly within that scope is part of ethical practice.", "tags": ["authorisation", "scope", "rules-of-engagement"]}, {"id": "beg-007", "packId": "core_free", "level": "beginner", "category": "security_testing", "question": "What is the main purpose of an automated vulnerability scanner?", "options": ["To guarantee that a system has no security weaknesses", "To identify known vulnerabilities and misconfigurations by checking systems against a database of issues", "To replace the need for software updates", "To permanently block attackers from accessing a network"], "answerIndex": 1, "explanation": "Vulnerability scanners compare software versions, configurations and responses against known issues (often referenced by CVE identifiers). They are fast and repeatable, but they can produce false positives and miss logic flaws or novel problems. A clean scan does not prove a system is secure, which is why scanning is complemented by manual testing and code review.", "tags": ["scanning", "cve", "automation"]}, {"id": "beg-008", "packId": "core_free", "level": "beginner", "category": "malware", "question": "Which measure is most effective for recovering from a ransomware attack without paying the attackers?", "options": ["Keeping the infected computer switched on so the files can decrypt themselves", "Renaming encrypted files back to their original extensions", "Storing a single copy of backups on a drive that is always connected to the same computer", "Maintaining regular, tested backups that are kept offline or immutable, separate from the main network"], "answerIndex": 3, "explanation": "Ransomware encrypts data and demands payment for the key. Modern ransomware often searches for and encrypts connected backup drives and network shares too, so backups must be isolated (offline, air-gapped or immutable). Backups are only useful if restoration has been tested. Paying the ransom does not guarantee recovery and may fund further crime.", "tags": ["ransomware", "backups", "recovery"]}, {"id": "beg-009", "packId": "core_free", "level": "beginner", "category": "network_security", "question": "When you use a reputable VPN on public Wi-Fi, what does it mainly protect?", "options": ["It encrypts traffic between your device and the VPN server, hiding it from others on the local Wi-Fi network", "It makes you completely anonymous on the internet", "It prevents you from downloading malware", "It stops phishing websites from loading"], "answerIndex": 0, "explanation": "A VPN creates an encrypted tunnel to the VPN provider, which protects you from eavesdroppers on an untrusted local network. It does not make you anonymous (the VPN provider can see your traffic metadata, and websites can still track you through accounts and cookies), and it does not block malware or phishing. Choosing a trustworthy provider is important because you shift trust to them.", "tags": ["vpn", "public-wifi", "privacy"]}, {"id": "beg-010", "packId": "core_free", "level": "beginner", "category": "cryptography", "question": "Which statement about cryptographic hash functions such as SHA-256 is correct?", "options": ["They can be reversed with the correct secret key to recover the original data", "Their output length grows with the size of the input", "They produce a fixed-length output and are designed so that the original input cannot feasibly be recovered from it", "Two different inputs always produce the same hash"], "answerIndex": 2, "explanation": "A cryptographic hash maps input of any size to a fixed-length digest (256 bits for SHA-256). It is designed to be one-way (pre-image resistant) and collision resistant. Unlike encryption, hashing uses no key and is not meant to be reversed. Hashes are used for integrity checks, digital signatures and, with suitable slow algorithms, password storage.", "tags": ["hashing", "sha-256", "integrity"]}, {"id": "int-001", "packId": "core_free", "level": "intermediate", "category": "web_security", "question": "What is the most reliable primary defence against SQL injection?", "options": ["Hiding database error messages from users", "Using parameterised queries (prepared statements) so user input is always treated as data, never as SQL code", "Blocking the single-quote character in all input fields", "Running the database on a non-standard port"], "answerIndex": 1, "explanation": "SQL injection happens when user input is concatenated into a query and interpreted as SQL. Parameterised queries send the query structure and the data separately, so input cannot change the query's meaning. Hiding errors and filtering characters are weak, easily bypassed measures. Least-privilege database accounts and input validation are useful additional layers, not replacements.", "tags": ["sqli", "owasp", "prepared-statements"]}, {"id": "int-002", "packId": "core_free", "level": "intermediate", "category": "web_security", "question": "In a stored (persistent) cross-site scripting (XSS) attack, what happens?", "options": ["The attacker steals the server's TLS private key", "The attacker overloads the server with requests until it crashes", "Malicious script is saved by the application (for example in a comment) and later executes in the browsers of other users who view that content", "The attacker modifies the DNS records of the website"], "answerIndex": 2, "explanation": "Stored XSS occurs when an application saves untrusted input and later renders it into pages without proper output encoding, so the script runs in victims' browsers with the site's privileges. It can steal session data or perform actions as the user. The main defence is context-aware output encoding (for HTML, attributes, JavaScript and URLs), supported by framework auto-escaping, input validation and a strict Content Security Policy.", "tags": ["xss", "output-encoding", "csp"]}, {"id": "int-003", "packId": "core_free", "level": "intermediate", "category": "cryptography", "question": "Why should passwords be stored using an algorithm such as Argon2id or bcrypt rather than a single round of SHA-256?", "options": ["Argon2id and bcrypt are reversible, so forgotten passwords can be recovered", "SHA-256 produces outputs that are too short to store", "Argon2id and bcrypt encrypt passwords using the server's public key", "They are deliberately slow and use a per-password salt (Argon2id is also memory-hard), which greatly increases the cost of offline guessing attacks"], "answerIndex": 3, "explanation": "General-purpose hashes like SHA-256 are designed to be fast, so attackers with GPUs can test billions of guesses per second against stolen hashes. Password hashing functions add a unique salt (defeating precomputed tables) and a tunable work factor; Argon2id additionally requires significant memory, which limits GPU and ASIC advantage. None of these are reversible.", "tags": ["password-hashing", "argon2", "bcrypt", "salt"]}, {"id": "int-004", "packId": "core_free", "level": "intermediate", "category": "network_security", "question": "What does a TCP SYN flood attack exploit?", "options": ["The TCP three-way handshake, by sending many SYN packets without completing connections, exhausting the server's half-open connection resources", "Weak Wi-Fi passwords on home routers", "Unencrypted DNS queries to redirect users", "Buffer overflows in email clients"], "answerIndex": 0, "explanation": "In a SYN flood, the attacker (often with spoofed source addresses) sends SYN packets but never sends the final ACK. Each half-open connection consumes server state until the backlog fills and legitimate clients cannot connect. Mitigations include SYN cookies, which avoid storing state until the handshake completes, rate limiting, and upstream DDoS protection.", "tags": ["dos", "tcp", "syn-cookies"]}, {"id": "int-005", "packId": "core_free", "level": "intermediate", "category": "phishing", "question": "What does a DMARC record allow a domain owner to do?", "options": ["Encrypt all outgoing email end-to-end", "Publish a policy telling receiving mail servers how to handle messages that fail SPF/DKIM alignment checks, and receive reports about them", "Block all emails that contain attachments", "Guarantee that no phishing email will ever reach users"], "answerIndex": 1, "explanation": "DMARC builds on SPF (authorised sending servers) and DKIM (cryptographic signatures). It requires the authenticated domain to align with the visible From domain, lets the owner request 'none', 'quarantine' or 'reject' for failures, and provides aggregate reports. It helps stop exact-domain spoofing, but it cannot stop look-alike domains or compromised legitimate accounts, so user awareness is still needed.", "tags": ["email-authentication", "dmarc", "spf", "dkim"]}, {"id": "int-006", "packId": "core_free", "level": "intermediate", "category": "malware", "question": "Which description best fits 'fileless' malware?", "options": ["Malware that only exists in compressed ZIP archives", "Malware that deletes all files on a disk", "Malware that operates largely in memory and abuses legitimate built-in tools (for example PowerShell or WMI), leaving few traditional files on disk", "Malware that cannot run on computers without an internet connection"], "answerIndex": 2, "explanation": "Fileless techniques, often called 'living off the land', run code in memory and misuse trusted administrative tools, which makes signature-based file scanning less effective. Defences focus on behaviour: endpoint detection and response (EDR), PowerShell script-block logging, application control, and limiting who can run administrative tools.", "tags": ["fileless", "lolbins", "edr"]}, {"id": "int-007", "packId": "core_free", "level": "intermediate", "category": "ethical_hacking", "question": "During the reconnaissance phase of an authorised assessment, which activity counts as passive reconnaissance?", "options": ["Running a port scan against the target's servers", "Sending crafted login requests to test for weak passwords", "Running a vulnerability scanner against the target web application", "Searching public certificate transparency logs to discover the target's subdomains"], "answerIndex": 3, "explanation": "Passive reconnaissance gathers information without directly interacting with the target's systems, for example from certificate transparency logs, public DNS datasets, search engines and company publications. Port scanning, login attempts and vulnerability scanning send traffic to the target and are active techniques, which must be covered by the written scope.", "tags": ["recon", "osint", "certificate-transparency"]}, {"id": "int-008", "packId": "core_free", "level": "intermediate", "category": "security_testing", "question": "What is the key difference between SAST and DAST?", "options": ["SAST analyses source code or binaries without running them; DAST tests the running application from the outside by sending inputs and observing responses", "SAST is only for mobile apps; DAST is only for websites", "SAST is performed by attackers; DAST is performed by developers", "There is no difference; they are two names for the same technique"], "answerIndex": 0, "explanation": "Static Application Security Testing (SAST) inspects code early in development and can pinpoint the exact line of a flaw, but may report false positives and cannot see runtime configuration. Dynamic Application Security Testing (DAST) exercises a deployed application like a black-box attacker and finds runtime issues, but cannot easily point to the responsible code. Mature programmes use both.", "tags": ["sast", "dast", "devsecops"]}, {"id": "int-009", "packId": "core_free", "level": "intermediate", "category": "cryptography", "question": "How does TLS typically use asymmetric and symmetric cryptography together?", "options": ["It uses only asymmetric encryption for all data, because it is the most secure", "It uses only symmetric encryption, with the key printed in the certificate", "It uses asymmetric cryptography for authentication and key exchange, then fast symmetric encryption for the bulk of the data", "It alternates between the two for every packet"], "answerIndex": 2, "explanation": "Asymmetric operations (certificates, signatures, and Diffie-Hellman key exchange) solve authentication and agreeing on a shared secret, but they are computationally expensive. Once a session key is established, TLS switches to an authenticated symmetric cipher such as AES-GCM or ChaCha20-Poly1305 for efficient bulk encryption.", "tags": ["tls", "symmetric", "asymmetric", "key-exchange"]}, {"id": "int-010", "packId": "core_free", "level": "intermediate", "category": "web_security", "question": "Which combination is an effective defence against cross-site request forgery (CSRF)?", "options": ["Using HTTPS alone", "Unpredictable anti-CSRF tokens validated on state-changing requests, combined with SameSite cookie attributes", "Hiding the submit button with CSS", "Making all forms use the GET method"], "answerIndex": 1, "explanation": "CSRF tricks a logged-in user's browser into sending an unwanted request that automatically includes their cookies. A secret, per-session or per-request token that an attacker's site cannot read prevents forged requests from being accepted, and SameSite=Lax or Strict cookies stop browsers sending cookies on most cross-site requests. HTTPS alone does not help, and state changes should never use GET.", "tags": ["csrf", "samesite", "tokens"]}, {"id": "adv-001", "packId": "core_free", "level": "advanced", "category": "cryptography", "question": "What is the consequence of reusing the same nonce with the same key in AES-GCM?", "options": ["Nothing significant; GCM nonces may be reused safely", "It only slightly reduces performance", "It causes decryption to fail but does not affect confidentiality", "It is catastrophic: it leaks the XOR of the plaintexts and allows recovery of the authentication subkey, enabling message forgery"], "answerIndex": 3, "explanation": "GCM uses counter mode, so the same key and nonce produce the same keystream; XORing two ciphertexts cancels it and reveals the XOR of the plaintexts. Nonce reuse also lets an attacker solve for the GHASH key H and forge valid authentication tags. Use unique nonces (for example a counter), or a nonce-misuse-resistant mode such as AES-GCM-SIV where reuse risk cannot be ruled out.", "tags": ["aes-gcm", "nonce", "aead"]}, {"id": "adv-002", "packId": "core_free", "level": "advanced", "category": "cryptography", "question": "What property does forward secrecy provide in a protocol such as TLS 1.3?", "options": ["If the server's long-term private key is later compromised, previously recorded sessions still cannot be decrypted", "Certificates never need to be renewed", "Clients can resume sessions without any handshake", "Messages are guaranteed to arrive in the correct order"], "answerIndex": 0, "explanation": "With ephemeral key exchange (ECDHE), each session key is derived from temporary values that are discarded after use. The long-term key is used only to authenticate the handshake, so stealing it later does not reveal past session keys. TLS 1.3 removed static RSA key exchange, so all its full handshakes provide forward secrecy (resumption with PSK-only mode is a nuance worth knowing).", "tags": ["forward-secrecy", "ecdhe", "tls13"]}, {"id": "adv-003", "packId": "core_free", "level": "advanced", "category": "web_security", "question": "Why is server-side request forgery (SSRF) particularly dangerous in cloud environments?", "options": ["It allows attackers to change a user's browser settings", "It only affects applications written in PHP", "The vulnerable server can be induced to request internal-only resources, such as the instance metadata service, potentially exposing temporary cloud credentials", "It disables the cloud provider's billing system"], "answerIndex": 2, "explanation": "SSRF lets an attacker make the server send requests on their behalf, reaching networks the attacker cannot access directly. In the cloud, a link-local metadata endpoint may return credentials for the instance's role. Defences include strict allowlists for outbound destinations, network egress controls, least-privilege roles, and requiring session-token-based metadata access (such as AWS IMDSv2).", "tags": ["ssrf", "cloud", "metadata"]}, {"id": "adv-004", "packId": "core_free", "level": "advanced", "category": "web_security", "question": "When validating JSON Web Tokens (JWTs), which practice prevents 'algorithm confusion' attacks?", "options": ["Trusting the 'alg' value in the token header to choose the verification method", "Configuring the server to accept only the specific expected algorithm and key for that token type, rejecting 'none' and any unexpected algorithm", "Base64-encoding the token twice", "Storing the token in a cookie instead of local storage"], "answerIndex": 1, "explanation": "The JWT header is attacker-controlled. If a library uses the header to pick the algorithm, an attacker may submit an unsigned token ('alg': 'none') or switch from RS256 to HS256 so that the public key is misused as an HMAC secret. Pin the expected algorithm and key server-side, and also validate expiry, issuer and audience claims.", "tags": ["jwt", "authentication", "algorithm-confusion"]}, {"id": "adv-005", "packId": "core_free", "level": "advanced", "category": "network_security", "question": "On a switched LAN, what does ARP spoofing enable, and which switch feature is designed to mitigate it?", "options": ["It enables an on-path (man-in-the-middle) position by mapping the attacker's MAC address to another host's IP; Dynamic ARP Inspection mitigates it", "It increases bandwidth for the attacker; Quality of Service mitigates it", "It cracks Wi-Fi passwords; WPA3 mitigates it", "It changes public DNS records; DNSSEC mitigates it"], "answerIndex": 0, "explanation": "ARP has no authentication, so an attacker can send forged replies claiming the gateway's IP address belongs to their MAC address, diverting traffic through their machine. Dynamic ARP Inspection validates ARP packets against trusted bindings (often from DHCP snooping). End-to-end encryption such as TLS limits what an on-path attacker can read or modify.", "tags": ["arp", "mitm", "layer2", "dai"]}, {"id": "adv-006", "packId": "core_free", "level": "advanced", "category": "malware", "question": "Which description best matches the 'process hollowing' technique used by some malware?", "options": ["Deleting the system's page file to hide evidence", "Encrypting a process's memory so it cannot be analysed", "Renaming a malicious executable to look like a system file", "Starting a legitimate process in a suspended state, replacing its memory image with malicious code, and then resuming it"], "answerIndex": 3, "explanation": "Process hollowing (MITRE ATT&CK T1055.012) makes malicious code run under the identity of a trusted process, which can evade simple process-name-based monitoring. Defenders detect it through behavioural telemetry, such as suspended process creation followed by memory unmapping or writes into a remote process, and through memory-scanning capabilities in EDR tools.", "tags": ["process-injection", "mitre-attack", "evasion"]}, {"id": "adv-007", "packId": "core_free", "level": "advanced", "category": "security_testing", "question": "What distinguishes coverage-guided fuzzing (as in libFuzzer or AFL++) from purely random fuzzing?", "options": ["It requires the full formal specification of the program", "It uses instrumentation feedback to keep and further mutate inputs that reach new code paths, exploring the program more deeply", "It only tests the user interface", "It never finds memory-safety bugs"], "answerIndex": 1, "explanation": "Coverage-guided fuzzers instrument the target and treat inputs that trigger new edges or branches as 'interesting', adding them to the corpus for further mutation. This evolutionary feedback reaches deep code that random inputs rarely hit. Combined with sanitizers such as AddressSanitizer, it is highly effective at finding memory-safety and parsing bugs.", "tags": ["fuzzing", "coverage", "sanitizers"]}, {"id": "adv-008", "packId": "core_free", "level": "advanced", "category": "security_testing", "question": "What does Address Space Layout Randomisation (ASLR) achieve?", "options": ["It removes memory-corruption bugs from the program", "It encrypts process memory so other processes cannot read it", "It randomises the memory locations of code, stack, heap and libraries, making reliable exploitation of memory-corruption bugs harder", "It prevents programs from allocating more memory than they need"], "answerIndex": 2, "explanation": "ASLR is an exploit mitigation, not a fix. It makes addresses unpredictable, so attackers cannot easily jump to known code or data. It can be weakened by information-leak vulnerabilities or low entropy, which is why it is combined with other mitigations such as non-executable memory, stack canaries and control-flow integrity, and ideally with memory-safe languages and thorough testing.", "tags": ["aslr", "exploit-mitigation", "memory-safety"]}, {"id": "adv-009", "packId": "core_free", "level": "advanced", "category": "ethical_hacking", "question": "In an authorised Active Directory assessment, what does 'Kerberoasting' rely on?", "options": ["Any authenticated user can request service tickets for accounts with service principal names; part of each ticket is encrypted with a key derived from the service account's password and can be cracked offline", "Physically stealing the domain controller's hard drive", "Sending phishing emails to the Kerberos administrators", "Exploiting a flaw that only exists in Linux file servers"], "answerIndex": 0, "explanation": "Kerberoasting abuses normal Kerberos behaviour: service tickets are encrypted with the service account's key, so weak passwords on those accounts can be guessed offline without generating failed logins. Mitigations include group Managed Service Accounts (gMSA) or long random passwords, preferring AES over RC4 encryption, least privilege for service accounts, and monitoring unusual ticket requests.", "tags": ["active-directory", "kerberos", "kerberoasting"]}, {"id": "adv-010", "packId": "core_free", "level": "advanced", "category": "phishing", "question": "Adversary-in-the-middle phishing kits can bypass one-time-code MFA. Which control is most resistant to this attack?", "options": ["SMS one-time codes", "Security questions about personal history", "Authenticator-app codes typed into the login page", "FIDO2/WebAuthn security keys or passkeys, which cryptographically bind the login to the genuine website's origin"], "answerIndex": 3, "explanation": "An adversary-in-the-middle proxy relays the real login page, so any code the victim types is forwarded instantly and the attacker captures the resulting session cookie. FIDO2/WebAuthn credentials are bound to the legitimate origin, so the authenticator will not produce a valid response for a look-alike domain. This is why such methods are described as phishing-resistant MFA.", "tags": ["mfa", "aitm", "fido2", "passkeys"]}]};
+const LEVELS = [
+  {id:'beginner',label:'Beginner',desc:'Core concepts: phishing, passwords, firewalls and malware basics.',color:'#2e7d32',icon:'school'},
+  {id:'intermediate',label:'Intermediate',desc:'Web vulnerabilities, email authentication, TLS and testing methods.',color:'#ef6c00',icon:'trend'},
+  {id:'advanced',label:'Advanced',desc:'Applied cryptography, cloud attacks, exploitation and AD security.',color:'#c62828',icon:'award'}
+];
+const P = {
+  shield:'<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/>',
+  school:'<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+  network:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/>',
+  phishing:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  malware:'<rect x="7" y="6" width="10" height="14" rx="5"/><path d="M12 6V3M7 11H3M17 11h4M7 16H3M17 16h4M9 4l1 2M15 4l-1 2"/>',
+  crypto:'<circle cx="8" cy="15" r="5"/><path d="M11.5 11.5L21 2M17 6l3 3M15 8l2 2"/>',
+  web:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/>',
+  hacking:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 15h6"/>',
+  testing:'<path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+  auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>', arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+  home:'<path d="M3 11l9-8 9 8v10H3z"/>', replay:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z" fill="currentColor"/>'
+};
+const ico = (k,s=22,c='currentColor') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||P.shield}</svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const store = {
+  get(k){try{return localStorage.getItem('csa_'+k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem('csa_'+k,v)}catch(e){}}
+};
+const mem = {};
+const getNum = k => { const v = store.get(k) ?? mem[k]; return v == null ? null : +v; };
+const setNum = (k,v) => { mem[k] = String(v); store.set(k, v); };
+const freePacks = new Set(DATA.packs.filter(p => !p.isPremium).map(p => p.id));
+const QS = DATA.questions.filter(q => freePacks.has(q.packId));
+const catById = id => DATA.categories.find(c => c.id === id);
+const lvlById = id => LEVELS.find(l => l.id === id);
+const shuffle = a => { const b = a.slice(); for (let i = b.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [b[i],b[j]] = [b[j],b[i]]; } return b; };
+const view = document.getElementById('view');
+let session = null, menuOpen = false;
+
+/* Theme */
+const applyTheme = () => {
+  const m = store.get('theme') || mem.theme || 'system';
+  if (m === 'system') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', m);
+  return m;
+};
+
+function totalAttempts(){ return ['level_beginner','level_intermediate','level_advanced',...DATA.categories.map(c=>'category_'+c.id)].reduce((s,k)=>s+(getNum('att_'+k)||0),0); }
+
+function home(){
+  const mode = applyTheme();
+  const tIcon = mode === 'light' ? 'sun' : mode === 'dark' ? 'moon' : 'auto';
+  view.innerHTML = `
+  <header class="hero">
+    <svg class="bg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">${P.shield}</svg>
+    <div class="top"><span style="font-weight:600;opacity:.9">${ico('shield',22,'#fff')}</span>
+      <div style="position:relative">
+        <button class="iconbtn" id="tbtn" aria-haspopup="menu" aria-expanded="${menuOpen}" aria-label="Theme">${ico(tIcon,22,'#fff')}</button>
+        ${menuOpen ? `<div class="menu" role="menu">${[['system','System default'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button role="menuitemradio" aria-checked="${v===mode}" data-theme-set="${v}">${l}</button>`).join('')}</div>` : ''}
+      </div></div>
+    <h1>CyberSkill Academy</h1><p>Learn. Practise. Defend.</p>
+  </header>
+  <div class="pad">
+    <div class="stats">
+      <div class="stat">${ico('testing',20)}<b>${QS.length}</b><span>Questions</span></div>
+      <div class="stat">${ico('network',20)}<b>${DATA.categories.length}</b><span>Categories</span></div>
+      <div class="stat">${ico('trophy',20)}<b>${totalAttempts()}</b><span>Quizzes taken</span></div>
+    </div>
+    <h2 class="sec">Choose your level</h2>
+    ${LEVELS.map(l => { const n = QS.filter(q=>q.level===l.id).length, best = getNum('best_level_'+l.id); return `
+      <button class="card" data-level="${l.id}">
+        <span class="badge" style="background:${l.color}22;color:${l.color}">${ico(l.icon,30)}</span>
+        <span style="flex:1"><h3>${l.label}</h3><p>${l.desc}</p>
+        <span class="pill" style="color:var(--mute)">${n} questions</span><span class="pill" style="color:${best==null?'var(--mute)':l.color}">${best==null?'Not attempted':'Best '+best+'%'}</span></span>
+        ${ico('arrow',20,'var(--mute)')}
+      </button>`; }).join('')}
+    <h2 class="sec">Practise by category</h2>
+    <div class="grid">${DATA.categories.map(c => { const n = QS.filter(q=>q.category===c.id).length, best = getNum('best_category_'+c.id); return `
+      <button class="tile" data-cat="${esc(c.id)}">${ico(c.icon,26)}<b>${esc(c.name)}</b><span>${n} questions${best==null?'':' · best '+best+'%'}</span></button>`; }).join('')}</div>
+    <div class="soon"><b>More question banks coming soon</b>Progress tracking, glossary and badges arrive in the next update.</div>
+  </div>`;
+}
+
+function start(cfg){
+  const pool = shuffle(cfg.questions).slice(0, cfg.limit || cfg.questions.length);
+  session = { cfg, i: 0, answers: [], qs: pool.map(q => { const order = shuffle([0,1,2,3]); return { q, options: order.map(k => q.options[k]), correct: order.indexOf(q.answerIndex) }; }) };
+  quiz();
+}
+
+function quiz(){
+  const s = session, cur = s.qs[s.i], ans = s.answers[s.i], cat = catById(cur.q.category), lv = lvlById(cur.q.level);
+  const score = s.answers.filter(a => a.ok).length, last = s.i === s.qs.length - 1;
+  const pct = ((s.i + (ans ? 1 : 0)) / s.qs.length) * 100;
+  view.innerHTML = `
+  <div class="bar"><button class="iconbtn" id="exit" aria-label="Exit quiz">${ico('close')}</button><h2>${esc(s.cfg.title)}</h2></div>
+  <div class="prog" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+  <div class="pad">
+    <div class="meta"><span>Question ${s.i+1} of ${s.qs.length}</span><span class="sc">${ico('star',16)} Score ${score}</span></div>
+    <div class="chips"><span class="chip">${ico(cat.icon,16)}${esc(cat.name)}</span><span class="chip" style="color:${lv.color}">${ico(lv.icon,16)}<span style="color:var(--ink)">${lv.label}</span></span></div>
+    <p class="q">${esc(cur.q.question)}</p>
+    ${cur.options.map((o, k) => { let cls = ''; if (ans) { if (k === ans.pick) cls = ans.ok ? 'ok' : 'bad'; else if (k === cur.correct) cls = 'ok'; else cls = 'dim'; }
+      const mark = cls === 'ok' ? ico('testing',20,'var(--ok)') : cls === 'bad' ? ico('close',20,'var(--bad)') : '';
+      return `<button class="opt ${cls}" data-opt="${k}" ${ans ? 'disabled' : ''}><span class="l">${'ABCD'[k]}</span><span class="t">${esc(o)}</span>${mark}</button>`; }).join('')}
+    ${ans ? `<div class="exp ${ans.ok ? '' : 'no'}" id="exp"><h4>${ans.ok ? 'Correct!' : 'Not quite'}</h4>${ans.ok ? '' : `<p><b>Correct answer:</b> ${esc(cur.options[cur.correct])}</p>`}<p>${esc(cur.q.explanation)}</p></div>` : ''}
+  </div>
+  <div class="foot"><button class="btn" id="next" ${ans ? '' : 'disabled'}>${ans ? (last ? ico('trophy',20)+' See results' : 'Next question '+ico('arrow',20)) : 'Select an answer'}</button></div>`;
+}
+
+function results(){
+  const s = session, total = s.answers.length, correct = s.answers.filter(a => a.ok).length, pct = Math.round(correct / total * 100), key = s.cfg.key;
+  const prev = getNum('best_'+key), isBest = prev == null || pct > prev;
+  setNum('att_'+key, (getNum('att_'+key) || 0) + 1); if (isBest) setNum('best_'+key, pct);
+  const v = pct >= 90 ? ['Outstanding!','You have a strong command of this material.'] : pct >= 70 ? ['Great work','Solid understanding. Review the misses below to close the gaps.'] : pct >= 50 ? ['Good effort','You are on your way. Read the explanations and try again.'] : ['Keep practising','Every expert started here. The explanations below will help.'];
+  const C = 2 * Math.PI * 70;
+  view.innerHTML = `
+  <div class="bar"><button class="iconbtn" data-home aria-label="Home">${ico('home')}</button><h2>Results</h2></div>
+  <div class="pad">
+    <div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="var(--surf2)" stroke-width="12"/><circle id="arc" cx="80" cy="80" r="70" fill="none" stroke="var(--pri)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)"/></svg>
+      <div class="c"><div><b>${pct}%</b><small>${correct} / ${total} correct</small></div></div></div>
+    <h3 class="verdict">${v[0]}</h3><p class="vmsg">${v[1]}</p>
+    ${isBest ? '<span class="best">New personal best!</span>' : ''}
+    <div class="two"><button class="btn out" data-home>${ico('home',20)} Home</button><button class="btn" id="retry">${ico('replay',20)} Try again</button></div>
+    <h2 class="sec" style="margin-top:0">Review your answers</h2>
+    ${s.answers.map((a, i) => { const p = s.qs[i]; return `<details><summary><span class="mk ${a.ok?'okc':'badc'}">${a.ok?'✓':'✗'}</span><span>${i+1}. ${esc(p.q.question)}</span></summary>
+      <div class="body"><p><b>Your answer:</b> <span class="${a.ok?'okc':'badc'}">${esc(p.options[a.pick])}</span></p>${a.ok?'':`<p><b>Correct answer:</b> <span class="okc">${esc(p.options[p.correct])}</span></p>`}<p>${esc(p.q.explanation)}</p></div></details>`; }).join('')}
+  </div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const arc = document.getElementById('arc'); if (arc) arc.style.strokeDashoffset = C * (1 - pct / 100); }));
+}
+
+function confirmExit(){
+  const d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="dt"><h3 id="dt">Leave this quiz?</h3><p>Your progress in this attempt will not be saved.</p><div class="row"><button class="btn out" id="stay">Stay</button><button class="btn" id="leave">Leave</button></div></div>`;
+  document.body.appendChild(d); d.querySelector('#stay').focus();
+  d.addEventListener('click', e => { if (e.target.id === 'leave') { d.remove(); session = null; home(); scrollTo(0,0); } else if (e.target.id === 'stay' || e.target === d) d.remove(); });
+}
+
+view.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) { if (menuOpen) { menuOpen = false; home(); } return; }
+  if (t.id === 'tbtn') { menuOpen = !menuOpen; home(); return; }
+  if (t.dataset.themeSet) { mem.theme = t.dataset.themeSet; store.set('theme', t.dataset.themeSet); menuOpen = false; home(); return; }
+  if (menuOpen) { menuOpen = false; }
+  if (t.dataset.level) { const l = lvlById(t.dataset.level); start({ key: 'level_'+l.id, title: l.label+' Quiz', questions: QS.filter(q => q.level === l.id), limit: 10 }); scrollTo(0,0); return; }
+  if (t.dataset.cat) { const c = catById(t.dataset.cat); start({ key: 'category_'+c.id, title: c.name, questions: QS.filter(q => q.category === c.id) }); scrollTo(0,0); return; }
+  if (t.dataset.opt != null && session && !session.answers[session.i]) {
+    const k = +t.dataset.opt, cur = session.qs[session.i]; session.answers[session.i] = { pick: k, ok: k === cur.correct }; quiz();
+    const ex = document.getElementById('exp'); if (ex) ex.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+    return;
+  }
+  if (t.id === 'next' && session && session.answers[session.i]) { if (session.i === session.qs.length - 1) results(); else { session.i++; quiz(); } scrollTo(0,0); return; }
+  if (t.id === 'exit') { confirmExit(); return; }
+  if (t.id === 'retry') { start(session.cfg); scrollTo(0,0); return; }
+  if (t.dataset.home != null) { session = null; home(); scrollTo(0,0); return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (menuOpen) { menuOpen = false; home(); } const d = document.querySelector('.dlg'); if (d) d.remove(); }
+  if (!session || document.querySelector('.dlg')) return;
+  const k = 'abcd1234'.indexOf(e.key.toLowerCase());
+  if (k >= 0 && !session.answers[session.i]) { const b = view.querySelector(`[data-opt="${k%4}"]`); if (b) b.click(); }
+});
+home();
+}
+</script>
+</body>
+</html>
